@@ -12,6 +12,7 @@
     <header class="site-header">
         <div class="header-inner"><a class="brand" href="/">Ferretería <span>Pinto</span></a>{% include "nav_principal.html" %}</div>
     </header>
+    {% for message in messages %}<p class="success-message success-toast" role="status" aria-live="polite">{{ message }}</p>{% endfor %}
     
     <main class="container">
         <div class="page-heading"><div><p class="eyebrow">Ferretería Pinto</p><h1>Información del negocio</h1><p class="muted">Conoce nuestro servicio, ubicación y marcas.</p></div></div>
@@ -47,7 +48,6 @@
                     <li>Domingo: Cerrado</li>
                 </ul>
             </div>
-            {% for message in messages %}<p class="success-message">{{ message }}</p>{% endfor %}
             <form method="post" action="{% url 'informaciones' %}">
                 {% csrf_token %}
                 <h3>Envíanos una consulta</h3>
