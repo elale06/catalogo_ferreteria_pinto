@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 03-11-2026 a las 15:34:56
+-- Tiempo de generación: 30-11-2026 a las 15:40:54
 -- Versión del servidor: 8.0.17
 -- Versión de PHP: 7.3.10
 
@@ -94,7 +94,11 @@ INSERT INTO `auth_permission` (`id`, `name`, `content_type_id`, `codename`) VALU
 (29, 'Can add Precio', 8, 'add_precios'),
 (30, 'Can change Precio', 8, 'change_precios'),
 (31, 'Can delete Precio', 8, 'delete_precios'),
-(32, 'Can view Precio', 8, 'view_precios');
+(32, 'Can view Precio', 8, 'view_precios'),
+(33, 'Can add Consulta de cliente', 9, 'add_consulta'),
+(34, 'Can change Consulta de cliente', 9, 'change_consulta'),
+(35, 'Can delete Consulta de cliente', 9, 'delete_consulta'),
+(36, 'Can view Consulta de cliente', 9, 'view_consulta');
 
 -- --------------------------------------------------------
 
@@ -115,6 +119,14 @@ CREATE TABLE `auth_user` (
   `is_active` tinyint(1) NOT NULL,
   `date_joined` datetime(6) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `auth_user`
+--
+
+INSERT INTO `auth_user` (`id`, `password`, `last_login`, `is_superuser`, `username`, `first_name`, `last_name`, `email`, `is_staff`, `is_active`, `date_joined`) VALUES
+(1, 'pbkdf2_sha256$1000000$idFM3ulEqG0YsGVG8fbOUr$GUUUJ1hiY2ZYvwEVSheCxRf+bRYH0ehJGqMaSeMxgZc=', '2026-11-30 15:31:23.264201', 1, 'admin', '', '', 'admin@gmail.com', 1, 1, '2026-11-30 15:09:44.368115'),
+(2, 'pbkdf2_sha256$1000000$yUdYiYgS7wZKTRziY3tAY2$bWp8gFHRC95uP531eaSgDZAI7a/Y7f03ste/5WNNN+A=', '2026-11-30 15:40:22.699609', 0, 'diego', 'Diego', 'Prado', 'diego.prado@gmail.com', 1, 1, '2026-11-30 15:10:34.884839');
 
 -- --------------------------------------------------------
 
@@ -159,7 +171,7 @@ CREATE TABLE `categoriasapp_precios` (
 --
 
 INSERT INTO `categoriasapp_precios` (`id`, `precio`, `moneda`, `observacion`, `volumen_id`) VALUES
-(2, '7990', 'CLP', '', 1),
+(2, '2990', 'CLP', '', 1),
 (3, '5090', 'CLP', '', 3),
 (4, '26990', 'CLP', '', 4),
 (5, '44000', 'CLP', '', 18),
@@ -168,7 +180,18 @@ INSERT INTO `categoriasapp_precios` (`id`, `precio`, `moneda`, `observacion`, `v
 (8, '1890', 'CLP', '', 6),
 (9, '1190', 'CLP', '', 11),
 (10, '50000', 'CLP', '', 9),
-(11, '35990', 'CLP', '', 7);
+(11, '35990', 'CLP', '', 7),
+(12, '47990', 'CLP', '', 21),
+(13, '4490', 'CLP', '', 8),
+(14, '13990', 'CLP', '', 10),
+(15, '3700', 'CLP', '', 12),
+(16, '7990', 'CLP', '', 13),
+(17, '13990', 'CLP', '', 15),
+(18, '4790', 'CLP', '', 16),
+(19, '4590', 'CLP', '', 17),
+(20, '5990', 'CLP', '', 19),
+(21, '2990', 'CLP', '', 20),
+(22, '8190', 'CLP', '', 22);
 
 -- --------------------------------------------------------
 
@@ -188,7 +211,7 @@ CREATE TABLE `categoriasapp_volumen` (
 --
 
 INSERT INTO `categoriasapp_volumen` (`id`, `nombre`, `categoria`, `stock`) VALUES
-(1, 'Martillo de goma', 'Herramientas', 45),
+(1, 'Martillo maso de goma 8 onzas mango fibra total', 'Herramientas', 30),
 (2, 'Destornillador Phillips 1x100mm', 'Herramientas', 120),
 (3, 'Cemento gris 25kg', 'Materiales de construcción', 200),
 (4, 'Arena fina 1 m³', 'Materiales de construcción', 30),
@@ -197,16 +220,18 @@ INSERT INTO `categoriasapp_volumen` (`id`, `nombre`, `categoria`, `stock`) VALUE
 (7, 'Tubo PVC 3 pulgadas', 'Plomería', 150),
 (8, 'Tornillo 3 pulgadas (caja 1kg)', 'Tornillería', 200),
 (9, 'Bisagra de hierro', 'Ferretería', 95),
-(10, 'Cerrojo de seguridad', 'Ferretería', 40),
+(10, 'Cerrojo de seguridad', 'Ferretería', 0),
 (11, 'Cinta de embalaje 48mm', 'Embalaje', 300),
 (12, 'Clavo galvanizado 2 pulgadas (kg)', 'Tornillería', 180),
 (13, 'Llave inglesa 12 pulgadas', 'Herramientas', 35),
-(15, 'Nivel de burbuja', 'Herramientas', 70),
+(15, 'Nivel de burbuja 100cm', 'Herramientas', 70),
 (16, 'Espuma expansiva 750ml', 'Químicos', 110),
-(17, 'Silicona blanca cartuchos', 'Químicos', 250),
+(17, 'Silicona Acética Blanca con Fungicida Rex Cartucho', 'Químicos', 250),
 (18, 'Vidrio templado 6mm m²', 'Vidrio', 0),
-(19, 'Bisagra de aluminio', 'Ferretería', 80),
-(20, 'Cinta métrica 5 metros', 'Herramientas', 125);
+(19, 'Bisagra de aluminio 145 mm satínado', 'Ferretería', 80),
+(20, 'Huincha de Medir 5 MTS Total TMT126351', 'Herramientas', 125),
+(21, 'Taladro Percutor Eléctrico 13 mm 900 W 220 V', 'Herramientas', 0),
+(22, 'TOTAL Pistola Calafatera Aluminio 9 Pate', 'Herramientas', 10);
 
 -- --------------------------------------------------------
 
@@ -249,6 +274,7 @@ INSERT INTO `django_content_type` (`id`, `app_label`, `model`) VALUES
 (8, 'CategoriasApp', 'precios'),
 (7, 'CategoriasApp', 'volumen'),
 (5, 'contenttypes', 'contenttype'),
+(9, 'NegocioApp', 'consulta'),
 (6, 'sessions', 'session');
 
 -- --------------------------------------------------------
@@ -288,7 +314,8 @@ INSERT INTO `django_migrations` (`id`, `app`, `name`, `applied`) VALUES
 (17, 'auth', '0010_alter_group_name_max_length', '2026-11-02 15:27:47.324392'),
 (18, 'auth', '0011_update_proxy_permissions', '2026-11-02 15:27:47.336521'),
 (19, 'auth', '0012_alter_user_first_name_max_length', '2026-11-02 15:27:47.473081'),
-(20, 'sessions', '0001_initial', '2026-11-02 15:27:47.569965');
+(20, 'sessions', '0001_initial', '2026-11-02 15:27:47.569965'),
+(21, 'NegocioApp', '0001_initial', '2026-11-30 14:59:59.521153');
 
 -- --------------------------------------------------------
 
@@ -301,6 +328,39 @@ CREATE TABLE `django_session` (
   `session_data` longtext NOT NULL,
   `expire_date` datetime(6) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `django_session`
+--
+
+INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES
+('8e8vcwvf78mi9w8rir0dygl01g1scbt8', '.eJxVjMsKwjAQAP9lzxI2D5Juj979hrDJpqYqKTTtSfx3KfSg15lh3hB532rce1njLDCCgcsvS5yfpR1CHtzui8pL29Y5qSNRp-3qtkh5Xc_2b1C5VxgB2Voho401gkR-ykNmpKKDmzRnYdLI3ohj8ezQ2IRErnjr3eAoBPh8AdB1Nwo:1xY3UM:LSAbaeg8vjly0sKNpRU79Yj-cD9PjdtYBTInJ0SqlhE', '2026-12-14 15:40:22.707804');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `negocioapp_consulta`
+--
+
+CREATE TABLE `negocioapp_consulta` (
+  `id` bigint(20) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `email` varchar(254) NOT NULL,
+  `telefono` varchar(30) NOT NULL,
+  `asunto` varchar(120) NOT NULL,
+  `mensaje` longtext NOT NULL,
+  `creada_en` datetime(6) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Volcado de datos para la tabla `negocioapp_consulta`
+--
+
+INSERT INTO `negocioapp_consulta` (`id`, `nombre`, `email`, `telefono`, `asunto`, `mensaje`, `creada_en`) VALUES
+(1, 'Alexander', 'alexander@gmail.com', '+56939697290', 'Stock de Taladro', 'Hola, ¿Cuándo llegarán nuevas unidades de taladros? Espero su respuesta y muchas gracias de antemano.', '2026-11-30 15:21:02.519195'),
+(2, 'Diego', 'diego.prado@gmail.com', '+56939699072', 'Restock Vidrio Templado', 'Buenas tardes, ¿Cuándo habrán unidades disponibles de Vidrio Templado? Espero su respuesta.', '2026-11-30 15:28:07.083360'),
+(3, 'h', 'h@gmail.com', '+56939691556', 'hola', 'chao', '2026-11-30 15:29:31.233457'),
+(4, 'h', 'h@gmail.com', '+56989763496', 'hola chao', 'chao hola', '2026-11-30 15:30:59.910873');
 
 --
 -- Índices para tablas volcadas
@@ -393,6 +453,12 @@ ALTER TABLE `django_session`
   ADD KEY `django_session_expire_date_a5c62663` (`expire_date`);
 
 --
+-- Indices de la tabla `negocioapp_consulta`
+--
+ALTER TABLE `negocioapp_consulta`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT de las tablas volcadas
 --
 
@@ -412,13 +478,13 @@ ALTER TABLE `auth_group_permissions`
 -- AUTO_INCREMENT de la tabla `auth_permission`
 --
 ALTER TABLE `auth_permission`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=33;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT de la tabla `auth_user`
 --
 ALTER TABLE `auth_user`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `auth_user_groups`
@@ -436,7 +502,7 @@ ALTER TABLE `auth_user_user_permissions`
 -- AUTO_INCREMENT de la tabla `categoriasapp_precios`
 --
 ALTER TABLE `categoriasapp_precios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
 
 --
 -- AUTO_INCREMENT de la tabla `django_admin_log`
@@ -448,13 +514,19 @@ ALTER TABLE `django_admin_log`
 -- AUTO_INCREMENT de la tabla `django_content_type`
 --
 ALTER TABLE `django_content_type`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `django_migrations`
 --
 ALTER TABLE `django_migrations`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
+
+--
+-- AUTO_INCREMENT de la tabla `negocioapp_consulta`
+--
+ALTER TABLE `negocioapp_consulta`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Restricciones para tablas volcadas
