@@ -1,4 +1,4 @@
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import resolve, reverse
 from django.core.exceptions import PermissionDenied
 from django.test import RequestFactory
@@ -6,6 +6,7 @@ from django.template import engines
 from types import SimpleNamespace
 
 from .api_views import IsAdminOrReadOnly
+from .models import Precios, Volumen
 from .views import RoleBasedLoginView
 from PrincipalApp.admin import admin_site
 
@@ -98,3 +99,65 @@ class CrudAuthenticationTests(SimpleTestCase):
 			with self.subTest(icon=icon):
 				rendered = template.render({'user': user, 'request': request})
 				self.assertIn(f'iconos_usuarios/{icon}', rendered)
+
+
+class ProductUpdateTests(TestCase):
+	def setUp(self):
+		from django.contrib.auth import get_user_model
+
+		self.admin = get_user_model().objects.create_superuser(
+			username='admin',
+			password='test-password',
+			email='admin@example.com',
+		)
+		self.client.force_login(self.admin)
+		self.producto = Volumen.objects.create(
+			id=21,
+			nombre='Taladro anterior',
+			categoria='Herramientas',
+			stock=69,
+		)
+		Precios.objects.create(volumen=self.producto, precio=47990, moneda='CLP')
+
+	def test_changing_product_code_updates_existing_product_and_price(self):
+		response = self.client.post(
+			reverse('categorias:actualizar', args=[self.producto.pk]),
+			{
+				'id': 500,
+				'nombre': 'Taladro actualizado',
+				'categoria': 'Herramientas',
+				'stock': 67,
+				'precio': 52990,
+				'moneda': 'CLP',
+				'observacion': '',
+			},
+		)
+
+		self.assertRedirects(response, reverse('categorias:acceso'))
+		self.assertFalse(Volumen.objects.filter(pk=21).exists())
+		self.assertEqual(Volumen.objects.count(), 1)
+		producto_actualizado = Volumen.objects.get(pk=500)
+		self.assertEqual(producto_actualizado.nombre, 'Taladro actualizado')
+		self.assertEqual(producto_actualizado.stock, 67)
+		self.assertEqual(producto_actualizado.precio.precio, 52990)
+
+	def test_changing_product_code_to_an_existing_code_is_rejected(self):
+		Volumen.objects.create(id=500, nombre='Otro producto', categoria='Otra', stock=1)
+
+		response = self.client.post(
+			reverse('categorias:actualizar', args=[self.producto.pk]),
+			{
+				'id': 500,
+				'nombre': 'Taladro actualizado',
+				'categoria': 'Herramientas',
+				'stock': 67,
+				'precio': 52990,
+				'moneda': 'CLP',
+				'observacion': '',
+			},
+		)
+
+		self.assertEqual(response.status_code, 200)
+		self.assertTrue(Volumen.objects.filter(pk=21, nombre='Taladro anterior').exists())
+		self.assertTrue(Volumen.objects.filter(pk=500, nombre='Otro producto').exists())
+		self.assertEqual(Volumen.objects.count(), 2)

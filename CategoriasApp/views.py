@@ -126,18 +126,26 @@ def crear(request) -> HttpResponse:
 @admin_required
 def actualizar(request, producto_id) -> HttpResponse:
     producto = get_object_or_404(Volumen, pk=producto_id)
+    id_original = producto.pk
     formulario = VolumenForm(request.POST or None, instance=producto)
     formulario_precio = PreciosForm(request.POST or None, instance=getattr(producto, 'precio', None))
     if request.method == 'POST' and formulario.is_valid() and formulario_precio.is_valid():
-        formulario.save()
-        if formulario_precio.cleaned_data.get('precio') is not None:
-            precio = formulario_precio.save(commit=False)
-            precio.volumen = producto
-            precio.save()
-        elif hasattr(producto, 'precio'):
-            producto.precio.delete()
-        messages.success(request, 'Producto actualizado correctamente.')
-        return redirect('categorias:acceso')
+        nuevo_id = formulario.cleaned_data['id']
+        if nuevo_id != id_original and Volumen.objects.filter(pk=nuevo_id).exists():
+            formulario.add_error('id', 'Ya existe un producto con este código.')
+        else:
+            with transaction.atomic():
+                producto_actualizado = formulario.save()
+                if formulario_precio.cleaned_data.get('precio') is not None:
+                    precio = formulario_precio.save(commit=False)
+                    precio.volumen = producto_actualizado
+                    precio.save()
+                elif hasattr(producto, 'precio'):
+                    producto.precio.delete()
+                if nuevo_id != id_original:
+                    Volumen.objects.filter(pk=id_original).delete()
+            messages.success(request, 'Producto actualizado correctamente.')
+            return redirect('categorias:acceso')
     return render(request, 'actualizar.html', {'formulario': formulario, 'formulario_precio': formulario_precio, 'producto': producto})
 
 
