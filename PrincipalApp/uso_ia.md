@@ -1,6 +1,11 @@
 # Registro de Consultas y Respuestas de IA
 ## Catálogo Ferretería Pinto
 
+### DATOS USUARIO
+- Usuario: diego
+- Contraseña: diego.2026
+- Correo: diego@gmail.com
+
 ### DATOS SUPER USUARIO
 - Usuario: admin
 - Contraseña: admin.2026
