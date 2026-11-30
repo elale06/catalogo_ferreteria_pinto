@@ -86,5 +86,13 @@
         <p>Teléfono: +56 9 12345678 | Email: contacto@ferreteriapinto.cl</p>
         <p>Dirección: Avenida España 123, Valparaíso, Chile</p>
     </footer>
+    <script>
+        document.querySelectorAll(".success-toast").forEach((toast) => {
+            window.setTimeout(() => {
+                toast.classList.add("is-fading-out");
+                window.setTimeout(() => toast.remove(), 300);
+            }, 4700);
+        });
+    </script>
 </body>
 </html>
