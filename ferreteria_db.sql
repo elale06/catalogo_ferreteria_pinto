@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: localhost
--- Tiempo de generación: 30-11-2026 a las 15:40:54
+-- Tiempo de generación: 30-11-2026 a las 22:15:47
 -- Versión del servidor: 8.0.17
 -- Versión de PHP: 7.3.10
 
@@ -125,8 +125,8 @@ CREATE TABLE `auth_user` (
 --
 
 INSERT INTO `auth_user` (`id`, `password`, `last_login`, `is_superuser`, `username`, `first_name`, `last_name`, `email`, `is_staff`, `is_active`, `date_joined`) VALUES
-(1, 'pbkdf2_sha256$1000000$idFM3ulEqG0YsGVG8fbOUr$GUUUJ1hiY2ZYvwEVSheCxRf+bRYH0ehJGqMaSeMxgZc=', '2026-11-30 15:31:23.264201', 1, 'admin', '', '', 'admin@gmail.com', 1, 1, '2026-11-30 15:09:44.368115'),
-(2, 'pbkdf2_sha256$1000000$yUdYiYgS7wZKTRziY3tAY2$bWp8gFHRC95uP531eaSgDZAI7a/Y7f03ste/5WNNN+A=', '2026-11-30 15:40:22.699609', 0, 'diego', 'Diego', 'Prado', 'diego.prado@gmail.com', 1, 1, '2026-11-30 15:10:34.884839');
+(1, 'pbkdf2_sha256$1000000$idFM3ulEqG0YsGVG8fbOUr$GUUUJ1hiY2ZYvwEVSheCxRf+bRYH0ehJGqMaSeMxgZc=', '2026-11-30 21:40:02.690865', 1, 'admin', '', '', 'admin@gmail.com', 1, 1, '2026-11-30 15:09:44.368115'),
+(2, 'pbkdf2_sha256$1000000$yUdYiYgS7wZKTRziY3tAY2$bWp8gFHRC95uP531eaSgDZAI7a/Y7f03ste/5WNNN+A=', '2026-11-30 21:40:12.598265', 0, 'diego', 'Diego', 'Prado', 'diego.prado@gmail.com', 1, 1, '2026-11-30 15:10:34.884839');
 
 -- --------------------------------------------------------
 
@@ -191,7 +191,8 @@ INSERT INTO `categoriasapp_precios` (`id`, `precio`, `moneda`, `observacion`, `v
 (19, '4590', 'CLP', '', 17),
 (20, '5990', 'CLP', '', 19),
 (21, '2990', 'CLP', '', 20),
-(22, '8190', 'CLP', '', 22);
+(22, '8190', 'CLP', '', 22),
+(23, '69990', 'CLP', '', 23);
 
 -- --------------------------------------------------------
 
@@ -231,7 +232,8 @@ INSERT INTO `categoriasapp_volumen` (`id`, `nombre`, `categoria`, `stock`) VALUE
 (19, 'Bisagra de aluminio 145 mm satínado', 'Ferretería', 80),
 (20, 'Huincha de Medir 5 MTS Total TMT126351', 'Herramientas', 125),
 (21, 'Taladro Percutor Eléctrico 13 mm 900 W 220 V', 'Herramientas', 0),
-(22, 'TOTAL Pistola Calafatera Aluminio 9 Pate', 'Herramientas', 10);
+(22, 'TOTAL Pistola Calafatera Aluminio 9 Pate', 'Herramientas', 10),
+(23, 'Einhell Hidrolavadora TC-HP 90', 'Electrodomésticos', 40);
 
 -- --------------------------------------------------------
 
@@ -334,7 +336,8 @@ CREATE TABLE `django_session` (
 --
 
 INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALUES
-('8e8vcwvf78mi9w8rir0dygl01g1scbt8', '.eJxVjMsKwjAQAP9lzxI2D5Juj979hrDJpqYqKTTtSfx3KfSg15lh3hB532rce1njLDCCgcsvS5yfpR1CHtzui8pL29Y5qSNRp-3qtkh5Xc_2b1C5VxgB2Voho401gkR-ykNmpKKDmzRnYdLI3ohj8ezQ2IRErnjr3eAoBPh8AdB1Nwo:1xY3UM:LSAbaeg8vjly0sKNpRU79Yj-cD9PjdtYBTInJ0SqlhE', '2026-12-14 15:40:22.707804');
+('8e8vcwvf78mi9w8rir0dygl01g1scbt8', '.eJxVjMsKwjAQAP9lzxI2D5Juj979hrDJpqYqKTTtSfx3KfSg15lh3hB532rce1njLDCCgcsvS5yfpR1CHtzui8pL29Y5qSNRp-3qtkh5Xc_2b1C5VxgB2Voho401gkR-ykNmpKKDmzRnYdLI3ohj8ezQ2IRErnjr3eAoBPh8AdB1Nwo:1xY3UM:LSAbaeg8vjly0sKNpRU79Yj-cD9PjdtYBTInJ0SqlhE', '2026-12-14 15:40:22.707804'),
+('z5doz7tvuxvz3ijt0ji9uotvgk54lpde', '.eJxVjEEOwiAQRe_C2hAYJlBcuvcMZGCoVA0kpV013t026UK3_733NxFoXUpYe57DxOIqQFx-t0jplesB-En10WRqdZmnKA9FnrTLe-P8vp3u30GhXvZakTHsQYMBVt7bMQ2JlM_a4agpMXmtyAIjsSVUYOJuYbbG4oDeOfH5AtB1Nwo:1xY96a:8_olB7yulNqlszNuKPtKOrAHajctf4CASgTqcub67Xg', '2026-12-14 21:40:12.657126');
 
 -- --------------------------------------------------------
 
@@ -360,7 +363,8 @@ INSERT INTO `negocioapp_consulta` (`id`, `nombre`, `email`, `telefono`, `asunto`
 (1, 'Alexander', 'alexander@gmail.com', '+56939697290', 'Stock de Taladro', 'Hola, ¿Cuándo llegarán nuevas unidades de taladros? Espero su respuesta y muchas gracias de antemano.', '2026-11-30 15:21:02.519195'),
 (2, 'Diego', 'diego.prado@gmail.com', '+56939699072', 'Restock Vidrio Templado', 'Buenas tardes, ¿Cuándo habrán unidades disponibles de Vidrio Templado? Espero su respuesta.', '2026-11-30 15:28:07.083360'),
 (3, 'h', 'h@gmail.com', '+56939691556', 'hola', 'chao', '2026-11-30 15:29:31.233457'),
-(4, 'h', 'h@gmail.com', '+56989763496', 'hola chao', 'chao hola', '2026-11-30 15:30:59.910873');
+(4, 'h', 'h@gmail.com', '+56989763496', 'hola chao', 'chao hola', '2026-11-30 15:30:59.910873'),
+(5, 'Chiufol', 'chiufol@gmail.com', '+56939697290', 'Pollo', 'Quiero pollo frito', '2026-11-30 21:32:27.545962');
 
 --
 -- Índices para tablas volcadas
@@ -502,7 +506,7 @@ ALTER TABLE `auth_user_user_permissions`
 -- AUTO_INCREMENT de la tabla `categoriasapp_precios`
 --
 ALTER TABLE `categoriasapp_precios`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT de la tabla `django_admin_log`
@@ -526,7 +530,7 @@ ALTER TABLE `django_migrations`
 -- AUTO_INCREMENT de la tabla `negocioapp_consulta`
 --
 ALTER TABLE `negocioapp_consulta`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Restricciones para tablas volcadas
