@@ -47,3 +47,11 @@ Prompt: Al momento de inicar sesión como Staff el proyecto debería de enviarte
 Respuesta: La IA ajustó la redirección tras iniciar sesión como Staff hacia la página principal (http://127.0.0.1:8000/) para evitar que vieran un error '403 Forbidden', y agregó los detalles visuales solicitados (mostrar el ícono de rol junto al usuario autenticado desde static/images/iconos_usuarios/ y colocar el logo de Ferretería Pinto junto al título en el menú principal 'secciones').
 
 Reflexión: Me ayudó a cuidar la experiencia de usuario evitando confusiones al iniciar sesión y dándole mayor identidad visual a la interfaz con detalles clave de la ferretería.
+
+## PROMPT 5
+
+Prompt: Necesito que incluyas API REST utilizando Django Rest Framework (API Root) aplicando permisos específicos respecto a roles. Por ejemplo, el Staff no podrá acceder a la API. Por favor, asegúrate de que no haya ningún error de syntax.
+
+Respuesta: 
+
+Reflexión: 
