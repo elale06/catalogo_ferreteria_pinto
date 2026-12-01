@@ -5,12 +5,12 @@
 - Nombre de Host: localhost
 - Contraseña: Alumno.26#
 
-### DATOS USUARIO
+### DATOS USUARIO (STAFF)
 - Usuario: diego
 - Contraseña: diego.2026
 - Correo: diego@gmail.com
 
-### DATOS SUPER USUARIO
+### DATOS SUPER USUARIO (ADMIN)
 - Usuario: admin
 - Contraseña: admin.2026
 - Correo: admin@gmail.com
