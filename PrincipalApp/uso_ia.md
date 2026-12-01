@@ -1,5 +1,9 @@
-# Registro de Consultas y Respuestas de IA
-## Catálogo Ferretería Pinto
+# Catálogo Ferretería Pinto - Registro de Consultas y Respuestas de IA
+
+# Conexión a PhpMyAdmin
+- Nombre de usuario: alumno26
+- Nombre de Host: localhost
+- Contraseña: Alumno.26#
 
 ### DATOS USUARIO
 - Usuario: diego
