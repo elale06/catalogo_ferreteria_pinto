@@ -1,182 +1,288 @@
 [
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 1,
-        "fields": {
-            "nombre": "Martillo de goma",
-            "categoria": "Herramientas",
-            "stock": 45
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 2,
-        "fields": {
-            "nombre": "Destornillador Phillips",
-            "categoria": "Herramientas",
-            "stock": 120
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 3,
-        "fields": {
-            "nombre": "Cemento gris 50kg",
-            "categoria": "Materiales de construcción",
-            "stock": 200
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 4,
-        "fields": {
-            "nombre": "Arena fina 1 m³",
-            "categoria": "Materiales de construcción",
-            "stock": 30
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 5,
-        "fields": {
-            "nombre": "Pintura blanca mate 4L",
-            "categoria": "Pinturas",
-            "stock": 0
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 6,
-        "fields": {
-            "nombre": "Brocha plana 3 pulgadas",
-            "categoria": "Herramientas",
-            "stock": 85
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 7,
-        "fields": {
-            "nombre": "Tubo PVC 3 pulgadas",
-            "categoria": "Plomería",
-            "stock": 150
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 8,
-        "fields": {
-            "nombre": "Tornillo 3 pulgadas (caja 1kg)",
-            "categoria": "Tornillería",
-            "stock": 200
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 9,
-        "fields": {
-            "nombre": "Bisagra de hierro",
-            "categoria": "Ferretería",
-            "stock": 95
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 10,
-        "fields": {
-            "nombre": "Cerrojo de seguridad",
-            "categoria": "Ferretería",
-            "stock": 40
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 11,
-        "fields": {
-            "nombre": "Cinta de embalaje 48mm",
-            "categoria": "Embalaje",
-            "stock": 300
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 12,
-        "fields": {
-            "nombre": "Clavo galvanizado 2 pulgadas (kg)",
-            "categoria": "Tornillería",
-            "stock": 180
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 13,
-        "fields": {
-            "nombre": "Llave inglesa 12 pulgadas",
-            "categoria": "Herramientas",
-            "stock": 35
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 14,
-        "fields": {
-            "nombre": "Serrucho manual",
-            "categoria": "Herramientas",
-            "stock": 50
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 15,
-        "fields": {
-            "nombre": "Nivel de burbuja",
-            "categoria": "Herramientas",
-            "stock": 70
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 16,
-        "fields": {
-            "nombre": "Espuma expansiva 750ml",
-            "categoria": "Químicos",
-            "stock": 110
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 17,
-        "fields": {
-            "nombre": "Silicona blanca cartuchos",
-            "categoria": "Químicos",
-            "stock": 250
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 18,
-        "fields": {
-            "nombre": "Vidrio templado 6mm m²",
-            "categoria": "Vidrio",
-            "stock": 15
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 19,
-        "fields": {
-            "nombre": "Bisagra de aluminio",
-            "categoria": "Ferretería",
-            "stock": 80
-        }
-    },
-    {
-        "model": "CategoriasApp.volumen",
-        "pk": 20,
-        "fields": {
-            "nombre": "Cinta métrica 5 metros",
-            "categoria": "Herramientas",
-            "stock": 125
-        }
+  {
+    "id": 1,
+    "nombre": "Martillo maso de goma 8 onzas mango fibra total",
+    "categoria": "Herramientas",
+    "stock": 30,
+    "precio_detalle": {
+      "id": 2,
+      "volumen": 1,
+      "precio": "2990",
+      "moneda": "CLP",
+      "observacion": ""
     }
+  },
+  {
+    "id": 2,
+    "nombre": "Destornillador Phillips 1x100mm",
+    "categoria": "Herramientas",
+    "stock": 120,
+    "precio_detalle": {
+      "id": 7,
+      "volumen": 2,
+      "precio": "1490",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 3,
+    "nombre": "Cemento gris 25kg",
+    "categoria": "Materiales de construcción",
+    "stock": 200,
+    "precio_detalle": {
+      "id": 3,
+      "volumen": 3,
+      "precio": "5090",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 4,
+    "nombre": "Arena fina 1 m³",
+    "categoria": "Materiales de construcción",
+    "stock": 30,
+    "precio_detalle": {
+      "id": 4,
+      "volumen": 4,
+      "precio": "26990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 5,
+    "nombre": "Pintura blanca mate 4L",
+    "categoria": "Pinturas",
+    "stock": 0,
+    "precio_detalle": {
+      "id": 6,
+      "volumen": 5,
+      "precio": "19900",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 6,
+    "nombre": "Brocha plana 3 pulgadas",
+    "categoria": "Herramientas",
+    "stock": 85,
+    "precio_detalle": {
+      "id": 8,
+      "volumen": 6,
+      "precio": "1890",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 7,
+    "nombre": "Tubo PVC 3 pulgadas",
+    "categoria": "Plomería",
+    "stock": 150,
+    "precio_detalle": {
+      "id": 11,
+      "volumen": 7,
+      "precio": "35990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 8,
+    "nombre": "Tornillo 3 pulgadas (caja 1kg)",
+    "categoria": "Tornillería",
+    "stock": 200,
+    "precio_detalle": {
+      "id": 13,
+      "volumen": 8,
+      "precio": "4490",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 9,
+    "nombre": "Bisagra de hierro",
+    "categoria": "Ferretería",
+    "stock": 95,
+    "precio_detalle": {
+      "id": 10,
+      "volumen": 9,
+      "precio": "50000",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 10,
+    "nombre": "Cerrojo de seguridad",
+    "categoria": "Ferretería",
+    "stock": 0,
+    "precio_detalle": {
+      "id": 14,
+      "volumen": 10,
+      "precio": "13990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 11,
+    "nombre": "Cinta de embalaje 48mm",
+    "categoria": "Embalaje",
+    "stock": 300,
+    "precio_detalle": {
+      "id": 9,
+      "volumen": 11,
+      "precio": "1190",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 12,
+    "nombre": "Clavo galvanizado 2 pulgadas (kg)",
+    "categoria": "Tornillería",
+    "stock": 180,
+    "precio_detalle": {
+      "id": 15,
+      "volumen": 12,
+      "precio": "3700",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 13,
+    "nombre": "Llave inglesa 12 pulgadas",
+    "categoria": "Herramientas",
+    "stock": 35,
+    "precio_detalle": {
+      "id": 16,
+      "volumen": 13,
+      "precio": "7990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 15,
+    "nombre": "Nivel de burbuja 100cm",
+    "categoria": "Herramientas",
+    "stock": 70,
+    "precio_detalle": {
+      "id": 17,
+      "volumen": 15,
+      "precio": "13990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 16,
+    "nombre": "Espuma expansiva 750ml",
+    "categoria": "Químicos",
+    "stock": 110,
+    "precio_detalle": {
+      "id": 18,
+      "volumen": 16,
+      "precio": "4790",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 17,
+    "nombre": "Silicona Acética Blanca con Fungicida Rex Cartucho",
+    "categoria": "Químicos",
+    "stock": 250,
+    "precio_detalle": {
+      "id": 19,
+      "volumen": 17,
+      "precio": "4590",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 18,
+    "nombre": "Vidrio templado 6mm m²",
+    "categoria": "Vidrio",
+    "stock": 0,
+    "precio_detalle": {
+      "id": 5,
+      "volumen": 18,
+      "precio": "44000",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 19,
+    "nombre": "Bisagra de aluminio 145 mm satínado",
+    "categoria": "Ferretería",
+    "stock": 80,
+    "precio_detalle": {
+      "id": 20,
+      "volumen": 19,
+      "precio": "5990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 20,
+    "nombre": "Huincha de Medir 5 MTS Total TMT126351",
+    "categoria": "Herramientas",
+    "stock": 125,
+    "precio_detalle": {
+      "id": 21,
+      "volumen": 20,
+      "precio": "2990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 21,
+    "nombre": "Taladro Percutor Eléctrico 13 mm 900 W 220 V",
+    "categoria": "Herramientas",
+    "stock": 0,
+    "precio_detalle": {
+      "id": 12,
+      "volumen": 21,
+      "precio": "47990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 22,
+    "nombre": "TOTAL Pistola Calafatera Aluminio 9 Pate",
+    "categoria": "Herramientas",
+    "stock": 10,
+    "precio_detalle": {
+      "id": 22,
+      "volumen": 22,
+      "precio": "8190",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  },
+  {
+    "id": 23,
+    "nombre": "Einhell Hidrolavadora TC-HP 90",
+    "categoria": "Electrodomésticos",
+    "stock": 40,
+    "precio_detalle": {
+      "id": 23,
+      "volumen": 23,
+      "precio": "69990",
+      "moneda": "CLP",
+      "observacion": ""
+    }
+  }
 ]
