@@ -52,6 +52,6 @@ Reflexión: Me ayudó a cuidar la experiencia de usuario evitando confusiones al
 
 Prompt: Necesito que incluyas API REST utilizando Django Rest Framework (API Root) aplicando permisos específicos respecto a roles. Por ejemplo, el Staff no podrá acceder a la API. Por favor, asegúrate de que no haya ningún error de syntax.
 
-Respuesta: 
+Respuesta: La API REST de DRF ahora exige ser superusuario en el API Root /api/ y en todos sus endpoints. Los usuarios anónimos y Staff quedan bloqueados; el permiso está en permissions.py, configurado globalmente en settings.py y aplicado también a los ViewSet en api_views.py.
 
-Reflexión: 
+Reflexión: Me ayudó a evitar conflictos muy serios entre códigos y además me ayudó muchísimo a re-estructurar algunas partes de los códigos (como los permisos de roles (Staff y Admin)).
